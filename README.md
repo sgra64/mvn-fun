@@ -15,7 +15,7 @@ Challenges:
 
 1. [*Maven in 5 Minutes*](#2-maven-in-5-minutes)
 
-1. [*Build the Project*](#3-build-the-project)
+1. [*Build and Run the Project*](#3-build-and-run-the-project)
 
 1. [*Maven Build Lifecycle*](#4-maven-build-lifecycle)
 
@@ -37,9 +37,13 @@ Challenges:
 
 1. [*Release*](#13-release)
 
+1. [*Database* Access with *JDBC*](#14-database-access-with-jdbc)
+
+<!-- 
 1. [*Push Project to a Remote Repository*](#14-push-project-to-a-remote-repository)
 
 1. [*Build-Process* and *Continuous Integration (CI)*](#15-build-process-and-continuous-integration-ci)
+ -->
 
 
 <!-- - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -->
@@ -104,7 +108,7 @@ Type:
 
 ```sh
 echo $JAVA_HOME         # show the value of the JAVA_HOME environment variable
---> /c/Program Files/Java/jdk-21
+--> /c/Program Files/Java/jdk-25.0.2
 
 echo $MAVEN_HOME        # show the path where maven is installed on your system
 --> /c/opt/maven
@@ -224,7 +228,7 @@ Open file [*pom.xml*](pom.xml) in your IDE:
 
 &nbsp;
 
-## 3. Build the Project
+## 3. *Build* and *Run* the Project
 
 Continue with *Maven in 5 Minutes* with step: *Build the Project*.
 
@@ -296,6 +300,33 @@ of the *maven* build process:
 java -cp target/my-app-1.0-SNAPSHOT.jar com.mycompany.app.App
 ```
 ```
+Hello World!
+```
+
+&nbsp;
+
+The project can also be built using functions that can be sourced from the
+*Code-Runner* launch script
+[*.vscode/code-runner.sh*](.vscode/code-runner.sh):
+
+```sh
+# source script '.vscode/code-runner.sh'
+source .vscode/code-runner.sh
+```
+
+The script created functions to compile and run the project from the terminal:
+
+```sh
+# compile the project
+compile
+
+# run the code
+run
+```
+
+```
+compiling 1 source files...
+running: com.mycompany.app.App
 Hello World!
 ```
 
@@ -412,7 +443,7 @@ Outout is the content of file *MANIFEST.MF* packaged in the *.jar*:
 ```
 Manifest-Version: 1.0
 Created-By: Maven JAR Plugin 3.4.2
-Build-Jdk-Spec: 21
+Build-Jdk-Spec: 25
 ```
 
 <!-- 
@@ -471,7 +502,7 @@ Outout is the content of file *MANIFEST.MF* packaged in the *.jar*:
 ```
 Manifest-Version: 1.0
 Created-By: Maven JAR Plugin 3.4.2
-Build-Jdk-Spec: 21
+Build-Jdk-Spec: 25
 Main-Class: com.mycompany.app.App           <-- main class is now present
 ```
 
@@ -486,13 +517,20 @@ Create a local *git* repository with an empty root commit. It is useful to have 
 empty root commit on a repository to be able to create branches off the root commit
 that contain nothing.
 
-1. Next, create [*.gitignore*](https://github.com/sgra64/mvn-fun/blob/main/.gitignore)
-    and commit to the *main* branch.
+1. Next, create [*.gitignore*](https://github.com/sgra64/mvn-fun/blob/main/.gitignore).
+    Commit *.gitignore* the *main* branch with message:
+    `add .gitignore`.
 
-1. On Windows: Before committing *pom.xml* and *src*, make sure all *.java* files
-    under *src* and *pom.xml* use `LF` line ending, not `CR/LF`. Change, if necessary.
+1. Add two lines to file [*.mvn/jvm.config*](.mvn/jvm.config) to avoid *Java*
+    warnings:
 
-1. Commit *pom.xml* and *src*.
+    ```sh
+    --enable-native-access=ALL-UNNAMED
+    --sun-misc-unsafe-memory-access=allow
+    ```
+
+1. Commit *pom.xml* and *src* with message:
+    `add pom.xml, src`.
 
 1. Remove unwanted content: `git clean -fd`.
 
@@ -555,7 +593,7 @@ c319e7c (HEAD -> main) add pom.xml, src
 ```
 
 ```sh
-git switch -c git-modules 841895e   # use commit-id as base of the new branch
+git switch -c git-modules root      # use commit-id as base of the new branch
                                     # make sure to use the id from your commit-log
 
 git branch              # show branches that currently exist in the git repository
@@ -592,7 +630,7 @@ After import, the *git-submodule* is committed to the *git-modules* branch:
 
 ```sh
 # import submodule '.vscode' from the remote 'gitmodule-vscode-java.git' repository
-git submodule add -f -- https://github.com/sgra64/gitmodule-vscode-mvn-fun .vscode
+git submodule add -f -- https://github.com/sgra64/gitmodule-vscode-spring-boot.git .vscode
 ```
 ```
 Cloning into 'C:/Sven1/svgr2/workspaces/2-SE/my-app/.vscode'...
@@ -740,9 +778,8 @@ total 30
 drwxr-xr-x 1 svgr2 Kein    0 Oct 18 01:44 .
 drwxr-xr-x 1 svgr2 Kein    0 Oct 18 01:52 ..
 -rw-r--r-- 1 svgr2 Kein   32 Oct 18 01:44 .git
--rw-r--r-- 1 svgr2 Kein   23 Oct 18 01:44 .gitignore
+-rw-r--r-- 1 svgr2 Kein 2180 Oct 18 01:44 code-runner.sh        <-- Code Runner launch-script
 -rw-r--r-- 1 svgr2 Kein 1296 Oct 18 01:44 launch.json           <-- Run-&-Debug launches
--rw-r--r-- 1 svgr2 Kein   57 Oct 18 02:02 launch-coderunner.sh  <-- Code Runner launch-script
 -rw-r--r-- 1 svgr2 Kein  896 Oct 18 01:44 launch-terminal.sh    <-- VSCode terminal launches
 -rw-r--r-- 1 svgr2 Kein 3467 Oct 18 01:44 settings.json         <-- VSCode project settings file
 ```
@@ -758,15 +795,15 @@ drwxr-xr-x 1 svgr2 Kein    0 Oct 18 01:52 ..
 [*VSCode Code Runner*](https://marketplace.visualstudio.com/items?itemName=formulahendry.code-runner)
 is a useful extension to install for *VSCode*.
 `<Ctrl> + <Alt> + <N>` quickly launches the program using the launch-script:
-[*.vscode/launch-coderunner.sh*](https://github.com/sgra64/gitmodule-vscode-mvn-fun).
+[*.vscode/code-runner.sh*](https://github.com/sgra64/gitmodule-vscode-spring-boot).
 
 When *Code Runner* is first launched, the script needs to configure launches
 taking several seconds. Two steps are performed:
 
-1. a file `target/classpath` is created with the *CLASSPATH* generated by
-    `mvn dependency:build-classpath` (see *launch-coderunner.sh*) and
+1. a file `target/.classpath` is created with the *CLASSPATH* generated by
+    `mvn dependency:build-classpath` (see *code-runner.sh*) and
 
-1. another file `.vscode/main-class` is created containing the main-class
+1. another file `.vscode/.main-class` is created containing the main-class
     to launch.
 
 Type `<Ctrl> + <Alt> + <N>` triggering *Code Runner* to launch the program.
@@ -775,29 +812,29 @@ the actual launch and with the message *"Hello World!"* appearing:
 
 <img src="https://raw.githubusercontent.com/sgra64/mvn-fun/refs/heads/markup/img/vscode-coderunner-launch-1.png" width="1200"/>
 
-When dependencies are changed in `pom.xml`, file `target/classpath` must be
+When dependencies are changed in `pom.xml`, file `target/.classpath` must be
 updated, which can be achieved by simply deleting it triggering re-build with
 the next launch.
 
-The *Code Runner* launch itself is configured in `settings.json` invoking
-[*.vscode/launch-coderunner.sh*](https://github.com/sgra64/gitmodule-vscode-mvn-fun/blob/main/launch-coderunner.sh). The launch assumes *bash* is present on your system (`bash -c`). If not, use
-another shell to invoke the script:
+The *Code Runner* launch itself is invoked in `settings.json`. The launcher
+assumes *bash* is present on your system (`bash -c`). If not, use another shell
+to invoke the script:
 
 ```json
 // VSCode project settings file.
 {
-    // Java Code Runner settings
+    // Java Code-Runner settings
     "code-runner.defaultLanguage": "java",
     "code-runner.clearPreviousOutput": true,
-    "code-runner.saveAllFilesBeforeRun": true,
+    // "code-runner.runInTerminal": true,
+    // 
     "code-runner.executorMap": {
-        "java": "bash .vscode/launch-coderunner.sh"   // <-- Code Runner launch
+        "java": "bash $workspaceRoot/.vscode/code-runner.sh --run",
+        "vmArgs": "-Dfile.encoding=UTF-8"
     },
     // ...
 }
 ```
-
-Following launches will use created files and perform fast.
 
 
 <!-- - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -->
@@ -1541,14 +1578,14 @@ On branch factorizer
 nothing to commit, working tree clean
 ```
 
-Perform the changes starting with *pom.xml* and then for *source* and
+Perform the changes starting with *pom.xml* and then for *src* and
 *test* paths.
 
 Rebuild the project and re-run:
 
 ```sh
 # load classpath file into CLASSPATH environment variable for java
-export CLASSPATH=$(cat target/classpath)
+export CLASSPATH=$(cat target/.classpath)
 
 java de.factorizer.App 3 27 1092 65536 10952347 100000039
 ```
@@ -2011,6 +2048,264 @@ or pushed to an *artifact repository*:
 
 &nbsp;
 
+## 14. *Database* Access with *JDBC*
+
+The final part demonstates the basic use of database access in *Java* using the
+[*JDBC (Java Database Connectivity) interface*](https://en.wikipedia.org/wiki/Java_Database_Connectivity).
+
+Add a singleton component class *QueryRunner.java* to the project and add the
+invocation to *main()*:
+
+```java
+public static void main(String[] args) {
+    System.out.println("Hello Freerider!");
+
+    QueryRunner qr = QueryRunner.getInstance();
+    qr.runQuery();
+}
+```
+
+Add the *QueryRunner.java* class:
+
+```java
+package com.mycompany.app;
+
+import java.sql.Connection;
+import java.sql.DriverManager;
+import java.sql.PreparedStatement;
+import java.sql.ResultSet;
+import java.sql.SQLException;
+
+/**
+ * Class to demonstrate a basic JDBC query.
+ */
+public class QueryRunner {
+
+    private final String db_url = "jdbc:mysql://localhost:3306/FREERIDER_DB?useSSL=true&serverTimezone=UTC";
+    private final String db_user = "root";
+    private final String db_password = "";
+
+    private static QueryRunner instance = new QueryRunner();
+
+    private QueryRunner() { }
+
+    public static QueryRunner getInstance() { return instance; }
+
+
+    final String selectSql = "SELECT ID, MAKE, MODEL, CATEGORY FROM VEHICLE WHERE MAKE = ?";
+    // final String insertSql = "INSERT INTO customers (name, balance_eur) VALUES (?, ?)";
+
+
+    public QueryRunner runQuery() {
+        try (Connection conn = DriverManager.getConnection(db_url, db_user, db_password)) {
+
+            TableFormatter tf = new TableFormatter(6, "ID{R,int}", 10, "MAKE", 20, "MODEL").header();
+            // 
+            // 2. Query with PreparedStatement and ResultSet
+            try (PreparedStatement selectStmt = conn.prepareStatement(selectSql)) {
+                selectStmt.setString(1, "BMW");
+
+                try (ResultSet rs = selectStmt.executeQuery()) {
+                    while (rs.next()) {
+                        long id = rs.getLong("ID");
+                        String make = rs.getString("MAKE");
+                        String model = rs.getString("MODEL");
+                        // 
+                        tf.line(id, make, model);
+                    }
+                }
+            }
+            // 3. Print the result table
+            tf.hline().print(System.out, true);
+
+            // // 1. Insert / Update with PreparedStatement
+            // try (PreparedStatement insertStmt = conn.prepareStatement(insertSql)) {
+            //     insertStmt.setString(1, "Ada Lovelace");
+            //     insertStmt.setBigDecimal(2, new java.math.BigDecimal("12.50"));
+            //     int rowsInserted = insertStmt.executeUpdate();
+            //     System.out.println("Inserted rows: " + rowsInserted);
+            // }
+
+        } catch (SQLException e) {
+            System.err.println("Database error: " + e.getMessage());
+            e.printStackTrace();
+        }
+        return this;
+    }
+}
+```
+
+Add class *TableFormatter.java*:
+
+```java
+package com.mycompany.app;
+
+import java.util.List;
+import java.io.IOException;
+import java.io.OutputStream;
+import java.nio.charset.StandardCharsets;
+import java.util.ArrayList;
+
+/**
+ * Simple table formatter.
+ * Usage: {@code TableFormatter tf = new TableFormatter(6, "ID{R,int}", 10, "MAKE", 20, "MODEL").header();},
+ * {@code tf.line(id, make, model);}, {@code tf.hline().print(System.out, true);}
+ * <pre>
+ * +------+----------+--------------------+
+ * |   ID | MAKE     | MODEL              |
+ * +------+----------+--------------------+
+ * |    5 | BMW      | 320i               |
+ * |    6 | BMW      | iX3                |
+ * |    7 | BMW      | Z4                 |
+ * +------+----------+--------------------+
+ * </pre>
+ */
+public class TableFormatter {
+
+    private record Col(int width, String type, String align, String label) { }
+
+    private final List<Col> columns = new ArrayList<>();
+    private final StringBuilder sb = new StringBuilder();
+    private final String fmt;
+
+    public TableFormatter(Object... descr) {
+        for(int i=2; i < descr.length + 1; i+=2) {
+            String type = "String";
+            String align = "L";
+            String label = (String)descr[i-1];
+            String[] spl = label.split("\\{");
+            if(spl.length > 1) {
+                label = spl[0].trim();
+                align = spl[1].trim().substring(0, 1);
+                type = spl[1].contains("int")? "int" : type;
+            }
+            columns.add(new Col((int)descr[i-2], type, align, label));
+        }
+        sb.append("|");
+        columns.forEach(c -> {
+            var t = c.type().equals("int")? "d" : "s";
+            if(c.align().equals("L")) {
+                sb.append(String.format(" %%-%d%s |", c.width()-2, t));
+            } else {
+                sb.append(String.format(" %%%d%s |", c.width()-2, t));
+            }
+        });
+        this.fmt = sb.append("%n").toString();
+        sb.setLength(0);
+    }
+
+    public TableFormatter line(Object... args) {
+        sb.append(String.format(fmt, args));
+        return this;
+    }
+
+    public TableFormatter hline() {
+        columns.forEach(c -> sb.append("+").append("-".repeat(c.width())));
+        sb.append("+\n");
+        return this;
+    }
+
+    public TableFormatter header() {
+        hline();
+        columns.forEach(c -> {
+            var label = c.label();
+            var fill = " ".repeat(Math.max(0, c.width() - label.length() - 1));
+            if(c.align.equals("L")) {
+                sb.append("| ").append(label).append(fill);
+            } else {
+                sb.append("|").append(fill).append(label).append(" ");
+            }
+        });
+        sb.append("|\n");
+        return hline();
+    }
+
+    public void print(OutputStream os, boolean... reset) {
+        try {
+            os.write(toString(reset).getBytes(StandardCharsets.UTF_8));
+            os.flush(); // do not close System.out in a try-with-resources block
+        } catch (IOException e) {
+            e.printStackTrace();
+        }
+    }
+
+    public String toString(boolean... reset) {
+        var str = sb.toString();
+        if(reset.length > 0 && reset[0]) {
+            sb.setLength(0);
+        }
+        return str;
+    }
+}
+```
+
+Compile the project (works):
+
+```sh
+compile
+```
+```
+compiling 3 source files...
+```
+
+Next, try to run the project. This causes an exception:
+
+```sh
+run
+```
+```
+Database error: No suitable driver found for jdbc:mysql://localhost:3306/FREERID
+ER_DB?useSSL=true&serverTimezone=UTC
+java.sql.SQLException: No suitable driver found for jdbc:mysql://localhost:3306/
+FREERIDER_DB?useSSL=true&serverTimezone=UTC
+        at java.sql/java.sql.DriverManager.getConnection(DriverManager.java:638)
+        at java.sql/java.sql.DriverManager.getConnection(DriverManager.java:199)
+        at com.mycompany.app.QueryRunner.runQuery(QueryRunner.java:30)
+        at com.mycompany.app.App.main(App.java:17)
+```
+
+Try to figure out what the problem is and fix the problem.
+
+```sh
+run
+```
+
+*QuerRunner* now executes the query and returns the result table:
+
+```sql
+SELECT ID, MAKE, MODEL, CATEGORY FROM VEHICLE WHERE MAKE = "BMW"
+```
+
+```
+Hello Freerider!
++------+----------+--------------------+
+|   ID | MAKE     | MODEL              |
++------+----------+--------------------+
+|    5 | BMW      | 320i               |
+|    6 | BMW      | iX3                |
+|    7 | BMW      | Z4                 |
+|    8 | BMW      | R 1250 GS          |
+|   44 | BMW      | i4                 |
+|   45 | BMW      | X1                 |
+|   46 | BMW      | F 900 R            |
+|   72 | BMW      | 320i               |
+|   73 | BMW      | iX3                |
+|   74 | BMW      | Z4                 |
+|   75 | BMW      | R 1250 GS          |
+|  109 | BMW      | i4                 |
+|  110 | BMW      | X1                 |
+|  111 | BMW      | F 900 R            |
+|  122 | BMW      | 320i               |
+|  137 | BMW      | R 1250 GS          |
+|  140 | BMW      | 320i               |
++------+----------+--------------------+
+```
+
+
+<!-- - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -->
+<!-- 
+&nbsp;
+
 ## 14. Push Project to a Remote Repository
 
 Create a new remote repository: `mvn-fun` at *Gitlab* or *GitHub* and push
@@ -2027,7 +2322,7 @@ to the remote repository.
 Use your account at
 [*BHT GitLab*](https://gitlab.bht-berlin.de/) or
 [*GitHub*](https://github.com)
-(or another remote repository site) to host the remote repository.
+(or another remote repository site) to host the remote repository. -->
 
 <!-- Results should show no errors:
 
@@ -2068,11 +2363,9 @@ for *onboarding* the project.
  -->
 
 
-<!-- - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -->
+<!-- 
+## 16. *Build-Process* and *Continuous Integration (CI)*
 
-&nbsp;
-
-## 15. *Build-Process* and *Continuous Integration (CI)*
 
 The *build process* transforms source code into an executable artifact (for Java,
 this is a *.jar* file) that can be released, distributed, deployed and executed.
@@ -2134,7 +2427,7 @@ and understand the concept of
 
 From the article:
 
-<!-- block-quote: put '>' in front -->
+<!-- block-quote: put '>' in front -- >
 > "The *build server* is a key component of *continuous integration*, which
     is the practice of automatically and regularly integrating code changes
     from multiple developers working with the same codebase.
@@ -2142,4 +2435,4 @@ From the article:
     integration/continuous delivery (CI/CD)* framework.
     *Continuous delivery* is concerned with deploying the software to
     *testing*, *staging* and *production* environments."
-
+ -->
