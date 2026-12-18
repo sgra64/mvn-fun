@@ -1,17 +1,17 @@
 <!-- - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -->
 <!-- A1 (SE-2)
 -->
-# Project: *mvn-fun* - Project Build with *Maven*
+# D1: *mvn-fun* - Project Build with *Maven*
 
 <!-- - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -->
 
 *Maven* is a popular build-tool for Java. The *"Build Process"* transforms
-source code into an executable artifact (for Java, this is a .jar file) that
+source code into an executable artifact (for Java, this is a *.jar* file) that
 can be released, distributed, deployed and executed.
 
-Challenges:
+Steps:
 
-1. [*What is a Build Tool?*](#1-what-is-a-build-tool-for)
+1. [*What is a Build Tool?*](#1-what-is-a-build-tool)
 
 1. [*Maven in 5 Minutes*](#2-maven-in-5-minutes)
 
@@ -20,24 +20,22 @@ Challenges:
 1. [*Maven Build Lifecycle*](#4-maven-build-lifecycle)
 
 1. [*Build a stand-alone .jar*](#5-build-a-stand-alone-jar)
-
+<!-- 
 1. [*Check the project into local git repository*](#6-check-the-project-into-a-local-git-repository)
 
 1. [Import *.vscode* as Git-Submodule](#7-import-vscode-as-git-submodule)
+ -->
+1. [Launch with *Code Runner*](#6-launch-with-code-runner)
 
-1. [Launch with *Code Runner*](#8-launch-with-code-runner)
+1. [*Factorizer.java*](#7-factorizerjava)
 
-1. [*Factorizer.java*](#9-factorizerjava)
+1. [*Unit Tests*](#8-unit-tests)
 
-1. [*Unit Tests*](#10-unit-tests)
+1. [*Javadoc*](#9-javadoc)
 
-1. [*Javadoc*](#11-javadoc)
+1. [Refactor *GroupId* and *ArtifactId*](#10-refactor-groupid-and-artifactid)
 
-1. [Refactor *GroupId* and *ArtifactId*](#12-refactor-groupid-and-artifactid)
-
-1. [*Release*](#13-release)
-
-1. [*Database* Access with *JDBC*](#14-database-access-with-jdbc)
+1. [*Release*](#11-release)
 
 <!-- 
 1. [*Push Project to a Remote Repository*](#14-push-project-to-a-remote-repository)
@@ -50,11 +48,11 @@ Challenges:
 
 &nbsp;
 
-## 1 What is a *Build Tool* for?
+## 1 What is a *Build Tool*?
 
 Read the
-[summary](https://stackoverflow.com/questions/7249871/what-is-a-build-tool)
-and answer questions with 1-3 bullets each:
+[*summary*](https://stackoverflow.com/questions/7249871/what-is-a-build-tool)
+and answer questions:
 
 1. What is the goal of the *"project build process"*?
 
@@ -75,36 +73,29 @@ and answer questions with 1-3 bullets each:
 <!-- - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -->
 
 &nbsp;
-
+---
 ## 2. Maven in 5 Minutes
 
-Perform the
+Test you have maven installed. Then, perform the
 [*Maven in 5 Minutes*](https://maven.apache.org/guides/getting-started/maven-in-five-minutes.html)
-challenge, which starts with installing *maven* (or test maven has been installed).
-You may write down the start time and end time to see whether you manage the
-challenge in 5 minutes.
+task.
 
-Test maven:
+Test maven is installed:
 
 ```sh
 mvn --version           # run maven asking for the installed verion
 ```
 
-Output should be something similar to (know what to when you see *"mvn: command
-not found"*):
+Output should be something similar to (not: *"mvn: command not found"*):
 
 ```
+Apache Maven 3.8.6 (84538c9988a25aec085021c365c560670ad80f63)
 Maven home: C:\opt\maven
-Java version: 21, vendor: Oracle Corporation, runtime: C:\Program Files\Java\jdk-21
-Default locale: en_US, platform encoding: UTF-8
-OS name: "windows 10", version: "10.0", arch: "amd64", family: "windows"
+Java version: 25.0.2, vendor: Oracle Corporation, runtime: C:\Program Files\Java\jdk-25.0.2
 ```
 
-Make sure, environment variables *maven* uses have been set matching your system.
-See example [*.bashrc*](https://github.com/sgra64/dotfiles/blob/main/.bashrc.path)
-to set variables in your *.bashrc* or *.zshrc* (Mac) file.
-
-Type:
+Make sure, environment variables been set matching your system (set, if not).
+Verify:
 
 ```sh
 echo $JAVA_HOME         # show the value of the JAVA_HOME environment variable
@@ -113,8 +104,6 @@ echo $JAVA_HOME         # show the value of the JAVA_HOME environment variable
 echo $MAVEN_HOME        # show the path where maven is installed on your system
 --> /c/opt/maven
 ```
-
-`cd` to a workspace to create a new *maven* project.
 
 Perform step *"Creating a Project"* of the *Maven in 5 Minutes* tutorial.
 It creates a new project: *my-app*.
@@ -126,7 +115,7 @@ Create project directory 'my-app' with the demo maven project inside:
         -DarchetypeVersion=1.5 -DinteractiveMode=false
  -->
 
-`cd` into the project.
+`cd` into the project *"my-app"* that was created:
 
 ```sh
 ls -la                  # show the content of the project
@@ -143,6 +132,40 @@ drwxr-xr-x 1 svgr2 Kein    0 Oct 16 21:25 .mvn
 -rw-r--r-- 1 svgr2 Kein 3191 Oct 16 21:25 pom.xml   <-- file for the maven build process
 drwxr-xr-x 1 svgr2 Kein    0 Oct 16 21:25 src       <-- project source code
 ```
+
+Set up a local git repository. Add *.gitignore* and
+[*git-submodule*](https://git-scm.com/docs/git-submodule):
+
+- *.vscode* from [*https://github.com/sgra64/gitmodule-vscode-java*](https://github.com/sgra64/gitmodule-vscode-java)
+
+*Git-submodule* is a mechanism to import content into a project that is
+maintained outside the project in a separate *git* repository (by other people).
+Read the [*article*](https://www.freecodecamp.org/news/how-to-use-git-submodules/).
+
+Steps:
+
+```sh
+git init
+git commit --allow-empty -m "root commit (empty)"
+
+# fetch and commit '.gitignore'
+curl -o .gitignore https://raw.githubusercontent.com/sgra64/mvn-fun/refs/heads/main/.gitignore
+git add .gitignore && git commit -m "add .gitignore"
+
+# add git-submodule '.vscode' on new local branch 'git-modules'
+git switch -c git-modules
+git submodule add -f -- https://github.com/sgra64/gitmodule-vscode-java.git .vscode
+git rm --cached .gitmodules && git commit -m "git submodule: .vscode"
+git switch main
+
+# add two lines to '.mvn/jvm.config'
+cat <<'EOF' >> .mvn/jvm.config
+--enable-native-access=ALL-UNNAMED
+--sun-misc-unsafe-memory-access=allow
+EOF
+```
+
+Inspect *src*:
 
 ```sh
 find src                # show the source tree
@@ -163,20 +186,20 @@ src/test/java/com/mycompany/app
 src/test/java/com/mycompany/app/AppTest.java    <-- Sample JUnit test file
 ```
 
-Mind the structure of the *src* tree:
+Mind the structure of the *src* tree that matches the *groupId*:
 
 ```sh
 src/main/java/com/mycompany/app/App.java
-^^^^^^^^^^^^^ - - - - - - - - - - - - - - - - - maven path to Java sources
+^^^^^^^^^^^^^ - - - - - - - - - - - - - - - - - path to Java sources
 
               ^^^^^^^^^^^^^^^^^ - - - - - - - - groupId: 'com.mycompany.app'
 
                                 ^^^^^^^^- - - - class 'App' in package 'com.mycompany.app'
 ```
 
-Tests mirror the structure under `src/test/java`.
+Tests mirror the structure under *src/test/java*.
 
-Open file `App.java` in your IDE:
+Open file *App.java* in your IDE:
 
 ```java
 package com.mycompany.app;      // <-- groupId appears as package: 'com.mycompany.app'
@@ -227,10 +250,10 @@ Open file [*pom.xml*](pom.xml) in your IDE:
 <!-- - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -->
 
 &nbsp;
-
+---
 ## 3. *Build* and *Run* the Project
 
-Continue with *Maven in 5 Minutes* with step: *Build the Project*.
+Continue in *Maven in 5 Minutes* with step: *Build the Project*.
 
 ```sh
 mvn compile             # compile the project from 'src' to 'target'
@@ -244,12 +267,15 @@ of the source file `App.java` in the `src` tree:
 find target
 ```
 ```
-target/
+target
+target/.classpath
+target/.main-class
 target/classes
 target/classes/com
 target/classes/com/mycompany
 target/classes/com/mycompany/app
-target/classes/com/mycompany/app/App.class      <-- compiled App.java
+target/classes/com/mycompany/app/App.class
+target/classes/com/mycompany/app/AppTest.class      <-- compiled App.java
 target/generated-sources
 target/generated-sources/annotations
 target/maven-status
@@ -258,6 +284,7 @@ target/maven-status/maven-compiler-plugin/compile
 target/maven-status/maven-compiler-plugin/compile/default-compile
 target/maven-status/maven-compiler-plugin/compile/default-compile/createdFiles.lst
 target/maven-status/maven-compiler-plugin/compile/default-compile/inputFiles.lst
+target/test-classes
 ```
 
 Run the program from `target/classes`:
@@ -280,17 +307,19 @@ Show the result in `target`:
 ```sh
 ls -la target
 ```
+<!-- ls -gGa target -->
 ```
-drwxr-xr-x 1    0 Oct 16 21:57 ./
-drwxr-xr-x 1    0 Oct 16 21:56 ../
-drwxr-xr-x 1    0 Oct 16 21:56 classes/
-drwxr-xr-x 1    0 Oct 16 21:56 generated-sources/
-drwxr-xr-x 1    0 Oct 16 21:56 generated-test-sources/
-drwxr-xr-x 1    0 Oct 16 21:56 maven-archiver/
-drwxr-xr-x 1    0 Oct 16 21:56 maven-status/
--rw-r--r-- 1 2751 Oct 16 21:57 my-app-1.0-SNAPSHOT.jar      <-- packaged .jar file
-drwxr-xr-x 1    0 Oct 16 21:56 surefire-reports/
-drwxr-xr-x 1    0 Oct 16 21:56 test-classes/
+total 14
+drwxr-xr-x 1    0 Dec 17 23:01 .
+drwxr-xr-x 1    0 Dec 17 22:56 ..
+drwxr-xr-x 1    0 Dec 17 22:56 classes
+drwxr-xr-x 1    0 Dec 17 23:00 generated-sources
+drwxr-xr-x 1    0 Dec 17 23:01 generated-test-sources
+drwxr-xr-x 1    0 Dec 17 23:01 maven-archiver
+drwxr-xr-x 1    0 Dec 17 23:00 maven-status
+-rw-r--r-- 1 3185 Dec 17 23:01 my-app-1.0-SNAPSHOT.jar  <-- packaged .jar file
+drwxr-xr-x 1    0 Dec 17 23:01 surefire-reports
+drwxr-xr-x 1    0 Dec 17 23:01 test-classes
 ```
 
 Run the packaged *.jar* from `target/my-app-1.0-SNAPSHOT.jar` as result
@@ -306,8 +335,7 @@ Hello World!
 &nbsp;
 
 The project can also be built using functions that can be sourced from the
-*Code-Runner* launch script
-[*.vscode/code-runner.sh*](.vscode/code-runner.sh):
+*Code-Runner* launch script *.vscode/code-runner.sh*:
 
 ```sh
 # source script '.vscode/code-runner.sh'
@@ -326,7 +354,6 @@ run
 
 ```
 compiling 1 source files...
-running: com.mycompany.app.App
 Hello World!
 ```
 
@@ -334,7 +361,7 @@ Hello World!
 <!-- - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -->
 
 &nbsp;
-
+---
 ## 4. Maven Build Lifecycle
 
 Learn about the
@@ -359,7 +386,7 @@ mvn dependency:build-classpath -Dmdep.outputFile=classpath
 cat classpath
 ```
 
-*CLASSPATH* refers to *.jar* files *maven* downloaded with dependencies
+*CLASSPATH* refers to *.jar* files *maven* downloads for dependencies
 in *pom.xml* from the
 [*Maven Repository*](https://mvnrepository.com/). *Maven* caches downloaded
 dependencies under a folder `.m2` in the *HOME* directory.
@@ -368,7 +395,7 @@ dependencies under a folder `.m2` in the *HOME* directory.
 <!-- - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -->
 
 &nbsp;
-
+---
 ## 5. Build a stand-alone *.jar*
 
 Change the print line from: *"Hello World!"* to: *"Hello Maven!"*.
@@ -385,7 +412,7 @@ ls -la target/*.jar
 -rw-r--r-- 1 svgr2 Kein 2751 Oct 16 22:03 target/my-app-1.0-SNAPSHOT.jar
 ```
 
-The *.jar* includes the compiled class *App.class*:
+The *.jar* includes compiled class *App.class*:
 
 ```sh
 jar tfv target/my-app-1.0-SNAPSHOT.jar
@@ -407,7 +434,7 @@ Output shows the packaged content of the *.jar* file:
     68 Thu Oct 16 22:14:14 CEST 2025 META-INF/maven/com.mycompany.app/my-app/pom.properties
 ```
 
-Run the resulting *.jar* as a stand-alone program (without classpath `-cp`):
+Run the *.jar* as a stand-alone program (without classpath `-cp`):
 
 ```sh
 java -jar target/my-app-1.0-SNAPSHOT.jar
@@ -438,7 +465,7 @@ jar xf target/my-app-1.0-SNAPSHOT.jar META-INF/MANIFEST.MF &&
     rm -rf META-INF
 ```
 
-Outout is the content of file *MANIFEST.MF* packaged in the *.jar*:
+Output is the content of file *MANIFEST.MF* packaged in the *.jar*:
 
 ```
 Manifest-Version: 1.0
@@ -447,8 +474,7 @@ Build-Jdk-Spec: 25
 ```
 
 <!-- 
-# adjust <mainClass> to: com.mycompany.app.App
-# install under <build>:
+# add <configuration> to 'maven-jar-plugin' with <mainClass>: com.mycompany.app.App:
 <build>
   <pluginManagement>
     ...
@@ -457,6 +483,7 @@ Build-Jdk-Spec: 25
     <plugin>
       <artifactId>maven-jar-plugin</artifactId>
       <version>3.4.2</version>
+
       <configuration>
           <archive>
           <manifest>
@@ -466,6 +493,7 @@ Build-Jdk-Spec: 25
           </manifest>
           </archive>
       </configuration>
+
     </plugin>
   </plugins>
 </build>
@@ -483,7 +511,7 @@ mvn clean package                               # clean rebuild and package
 java -jar target/my-app-1.0-SNAPSHOT.jar        # re-run
 ```
 
-The *.jar* file is now executable *"stand-alone"*:
+The *.jar* file is now *"stand-alone"* executable:
 
 ```
 Hello World!
@@ -506,299 +534,43 @@ Build-Jdk-Spec: 25
 Main-Class: com.mycompany.app.App           <-- main class is now present
 ```
 
+Commit *pom.xml* and all *src* files with message: `"add pom.xml, src"`.
 
-<!-- - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -->
-
-&nbsp;
-
-## 6. Check the Project Into a Local *git* Repository
-
-Create a local *git* repository with an empty root commit. It is useful to have an
-empty root commit on a repository to be able to create branches off the root commit
-that contain nothing.
-
-1. Next, create [*.gitignore*](https://github.com/sgra64/mvn-fun/blob/main/.gitignore).
-    Commit *.gitignore* the *main* branch with message:
-    `add .gitignore`.
-
-1. Add two lines to file [*.mvn/jvm.config*](.mvn/jvm.config) to avoid *Java*
-    warnings:
-
-    ```sh
-    --enable-native-access=ALL-UNNAMED
-    --sun-misc-unsafe-memory-access=allow
-    ```
-
-1. Commit *pom.xml* and *src* with message:
-    `add pom.xml, src`.
-
-1. Remove unwanted content: `git clean -fd`.
-
-Show the *commit log* and make sure it has proper messages. Change if commit
-messages don't match:
+Show the *commit log*:
 
 ```
-530de68 (HEAD -> main) add pom.xml, src
-96b05a4 add .gitignore
-02082e3 (tag: root) root commit (empty)
+b9bc7ae (HEAD -> main) add pom.xml, src
+79ae1da add .gitignore
+d1732a2 root commit (empty)
 ```
 
-Test that commits contain the correct files by comparing to the previous
-commit:
+Compare commits:
 
 ```sh
 # compare two commits specified by their 'id'
-git diff 02082e3..96b05a4 --name-status
+git diff HEAD~1..HEAD --name-status
 
 # compare two commits relative from 'HEAD'
 git diff HEAD~2..HEAD~1 --name-status
 
 # show files that have been changed in the specified commit
-git diff-tree --no-commit-id --name-only -r 530de68
-```
-```
-A       .gitignore      <-- '.gitignore' was added in commit '96b05a4'
-```
-
-Repeat for the last commit:
-
-```
-A       pom.xml
-A       src/main/java/com/mycompany/app/App.java
-A       src/test/java/com/mycompany/app/AppTest.java
+git diff-tree --no-commit-id --name-only -r HEAD
 ```
 
 
 <!-- - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -->
 
 &nbsp;
-
-## 7. Import *.vscode* as Git-Submodule
-
-[*Git Submodules*](https://git-scm.com/docs/git-submodule)
-(read the: [*article*](https://www.freecodecamp.org/news/how-to-use-git-submodules/))
-is a mechanism to import content into a project that is maintained outside by
-other people/teams in separate *git* repositories .
-
-Git submodules should be imported and maintained on a separate branch *"git-modules"*,
-which we create off the *"add .gitignore"* commit of the *main* branch:
-
-```sh
-git log --oneline                   # show commit log
-```
-```
-c319e7c (HEAD -> main) add pom.xml, src
-841895e add .gitignore                      <-- base new branch 'git-modules' here
-368b85b (tag: root) root commit (empty)
-```
-
-```sh
-git switch -c git-modules root      # use commit-id as base of the new branch
-                                    # make sure to use the id from your commit-log
-
-git branch              # show branches that currently exist in the git repository
-```
-```
-* git-modules           <-- new branch 'git-modules' is the active branch (green, plus: '*')
-  main
-```
-
-The `*` marks the branch that is currently active, which means that this branch
-will receive the following commits.
-
-Show the commit-log of the new branch:
-
-```sh
-git log --oneline                   # show commit log
-```
-```
-841895e (HEAD -> git-modules) add .gitignore    <-- HEAD is at 'git-modules'
-368b85b (tag: root) root commit (empty)
-```
-
-Since the commit of file *.gitignore* is the base of the new branch, the
-*.gitignore* file is part of the working-tree (the state of the project
-directory) of the new branch.
-
-We import *submodule*
-[*gitmodule-vscode-mvn-fun*](https://github.com/sgra64/gitmodule-vscode-mvn-fun)
-into the project.
-*Git-modules* are imported from remote repositories, where their content is
-maintained, with the *git submodules add* command.
-
-After import, the *git-submodule* is committed to the *git-modules* branch:
-
-```sh
-# import submodule '.vscode' from the remote 'gitmodule-vscode-java.git' repository
-git submodule add -f -- https://github.com/sgra64/gitmodule-vscode-spring-boot.git .vscode
-```
-```
-Cloning into 'C:/Sven1/svgr2/workspaces/2-SE/my-app/.vscode'...
-remote: Enumerating objects: 9, done.
-remote: Counting objects: 100% (9/9), done.
-remote: Compressing objects: 100% (8/8), done.
-remote: Total 9 (delta 0), reused 9 (delta 0), pack-reused 0 (from 0)
-Receiving objects: 100% (9/9), done.
-```
-
-A new folder `.vscode` and a new file `.gitmodules` have been created in the
-project directory:
-
-```sh
-ls -la                      # show new content of the 'se1-play' project directory
-```
-```
-total 29
-drwxr-xr-x 1 svgr2 Kein    0 Oct 23 21:54 .
-drwxr-xr-x 1 svgr2 Kein    0 Oct 19 11:54 ..
-drwxr-xr-x 1 svgr2 Kein    0 Oct 23 21:54 .git
--rw-r--r-- 1 svgr2 Kein 1053 Oct 23 21:49 .gitignore
--rw-r--r-- 1 svgr2 Kein   96 Oct 23 21:54 .gitmodules   <-- new '.gitmodules' file
-drwxr-xr-x 1 svgr2 Kein    0 Oct 19 11:54 .mvn
-drwxr-xr-x 1 svgr2 Kein    0 Oct 23 21:54 .vscode       <-- new submodule '.vscode'
-```
-
-Show the `.gitmodules` file:
-
-```sh
-cat .gitmodules             # show content of the '.gitmodules' file
-```
-```
-[submodule ".vscode"]
-        path = .vscode
-        url = https://github.com/sgra64/gitmodule-vscode-mvn-fun
-```
-
-Remove file '.gitmodules' from the tracking index to avoid removal when
-switching branches ('.gitmodules' should also appear on the 'main' branch).
-Commit the sub-module to branch *git-modules:*
-
-```sh
-# remove '.gitmodules' from the tracking index to avoid removal when switching branches
-git rm --cached .gitmodules
-
-git commit -m "add git submodule: '.vscode'"
-```
-
-The commit-log shows three commits:
-
-```sh
-git log --oneline           # show commit log
-```
-```
-7024af9 (HEAD -> git-modules) add git submodule: '.vscode', add .gitmodules
-841895e add .gitignore
-368b85b (tag: root) root commit (empty)
-```
-
-Test that *git-modules* have been registered:
-
-```sh
-git submodule               # list registered sub-modules
-```
-```
- 7e94a8c9541506c3deb5a361e45088451589aa63 .vscode (heads/main)
-```
-
-Check for updates that may have been published. Git will enter each
-*sub-module* and invoke *git pull* asking for updates from the associated
-remote repository:
-
-```sh
-git submodule foreach git pull
-```
-```
-Entering '.env'
-Already up to date.
-```
-
-Check for modifications in *sub-modules*:
-
-```sh
-git submodule foreach git status
-```
-```
-Entering '.vscode'
-On branch main
-Your branch is up to date with 'origin/main'.
-
-nothing to commit, working tree clean
-```
-
-Switch back to the *main* branch:
-
-```sh
-git switch main             # switch back to the main branch
-```
-
-Ignore the warning:
-
-```
-warning: unable to rmdir '.vscode': Directory not empty
-Switched to branch 'main'
-```
-
-The current branch is now *main*:
-
-```sh
-git branch                  # show current branch
-```
-```
-  git-modules
-* main                      <-- 'main' is the active branch (*)
-```
-<!-- 
-Check-out and commit the *.gitmodules* file from the *git-modules* branch:
-
-```sh
-git checkout git-modules -- .gitmodules     # check-out '.gitmodules' from branch 'git-modules'
-git commit -m "add .git-modules"            # commit with message: "add .git-modules"
-```
-
-The commit log now shows three commits:
-
-```sh
-git log --oneline           # show commit log
-```
-```
-c787b3e (HEAD -> main) add .git-modules
-c319e7c add pom.xml, src
-841895e add .gitignore
-368b85b (tag: root) root commit (empty)
-``` -->
-
-The *.vscode* directory is visible on branch *main* containing
-*VSCode* settings:
-
-```sh
-ls -la .vscode              # show content of '.vscode'
-```
-```
-total 30
-drwxr-xr-x 1 svgr2 Kein    0 Oct 18 01:44 .
-drwxr-xr-x 1 svgr2 Kein    0 Oct 18 01:52 ..
--rw-r--r-- 1 svgr2 Kein   32 Oct 18 01:44 .git
--rw-r--r-- 1 svgr2 Kein 2180 Oct 18 01:44 code-runner.sh        <-- Code Runner launch-script
--rw-r--r-- 1 svgr2 Kein 1296 Oct 18 01:44 launch.json           <-- Run-&-Debug launches
--rw-r--r-- 1 svgr2 Kein  896 Oct 18 01:44 launch-terminal.sh    <-- VSCode terminal launches
--rw-r--r-- 1 svgr2 Kein 3467 Oct 18 01:44 settings.json         <-- VSCode project settings file
-```
-
-
-<!-- - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -->
-
-&nbsp;
-
-## 8. Launch with *Code Runner*
+---
+## 6. Launch with *Code Runner*
 
 
 [*VSCode Code Runner*](https://marketplace.visualstudio.com/items?itemName=formulahendry.code-runner)
-is a useful extension to install for *VSCode*.
+is a useful extension for *VSCode*.
 `<Ctrl> + <Alt> + <N>` quickly launches the program using the launch-script:
 [*.vscode/code-runner.sh*](https://github.com/sgra64/gitmodule-vscode-spring-boot).
 
-When *Code Runner* is first launched, the script needs to configure launches
-taking several seconds. Two steps are performed:
+When *Code Runner* is first launched, two steps are performed:
 
 1. a file `target/.classpath` is created with the *CLASSPATH* generated by
     `mvn dependency:build-classpath` (see *code-runner.sh*) and
@@ -813,8 +585,8 @@ the actual launch and with the message *"Hello World!"* appearing:
 <img src="https://raw.githubusercontent.com/sgra64/mvn-fun/refs/heads/markup/img/vscode-coderunner-launch-1.png" width="1200"/>
 
 When dependencies are changed in `pom.xml`, file `target/.classpath` must be
-updated, which can be achieved by simply deleting it triggering re-build with
-the next launch.
+updated, which can be achieved by deleting it triggering re-build with the
+next launch.
 
 The *Code Runner* launch itself is invoked in `settings.json`. The launcher
 assumes *bash* is present on your system (`bash -c`). If not, use another shell
@@ -840,10 +612,11 @@ to invoke the script:
 <!-- - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -->
 
 &nbsp;
+---
+## 7. *Factorizer.java*
 
-## 9. *Factorizer.java*
-
-Create a new branch: `factorizer` and make sure you are on the new branch:
+Tag the current commit on the *main* branch with *base*. Then create a new
+branch: `factorizer` and make sure you are on the new branch:
 
 ```sh
 git branch -avv             # show branches
@@ -865,16 +638,15 @@ Branches *factorizer* and *main* point to the same commit. HEAD points
 to branch *factorizer*:
 
 ```
-c787b3e (HEAD -> factorizer, main) add pom.xml, src
-96b05a4 add .gitignore
-02082e3 (tag: root) root commit (empty)
+b9bc7ae (HEAD -> main, tag: base) add pom.xml, src
+79ae1da add .gitignore
+d1732a2 root commit (empty)
 ```
 
 
 &nbsp;
 
-Create a *component* `Factorizer` in package `com.mycompany.app`.
-A component implementation has:
+Create a *component* `Factorizer` in package `com.mycompany.app` with:
 
 - a public interface `Factorizer.java` and
 
@@ -919,7 +691,7 @@ public interface Factorizer {
      * @param n number to factorize
      * @return factors
      */
-    public List<Integer> factorize(Integer n);
+    public List<Long> factorize(Long n);
 
     /**
      * Return reference to singleton instance of (hidden) implementation class
@@ -952,150 +724,119 @@ class FactorizerImpl implements Factorizer {
             });
     }
 
-    // auto-fill in remaining methods
+    // fill-in remaining methods
 }
 ```
 
 *Step 3:* Change message *"Hello World!"* to *"Hello Factorizer!"* in class
 *App.java*.
 
-*Step 4:* Invoke `run(String[] args)` of singleton instance *Factorizer*
-in the main-class *App.java* passing command line arguments.
+*Step 4:* Invoke `run(String[] args)` of the singleton instance *Factorizer*
+in the *main()*-function in *App.java* and pass command line arguments.
 
-
-*Step 5:* Create an argument file `.vscode/args` with numbers (*"zehn"* is there
-with purpose):
-
-```
-3 9 zehn 27 1092 65536 10952347 100000039
-```
-
-*Step 6:* Run the code:
-
-```
-Hello Factorizer!
- - n=3 -> [] (isPrime)
- - n=9 -> [] (isPrime)
- - n=zehn -> [] (isPrime)
- - n=27 -> [] (isPrime)
- - n=1092 -> [] (isPrime)
- - n=65536 -> [] (isPrime)
- - n=10952347 -> [] (isPrime)
- - n=100000039 -> [] (isPrime)
-```
-
-
-&nbsp;
-
-*Step 7:* If the output above appears, commit with message:
-    `"basic args processing working"` to branch *"factorizer"*.
-
-
-*Step 8:* Implement method *factorize(Integer n)*. Think about a prompt that
-may generate the code.
-
-*Step 9:* Change code such that method *factorize(Integer n)* is invoked
-and produces the correct output showing label *"(isPrime)"* only for
-prime numbers:
-
-```
-Hello Factorizer!
- - n=3 -> [3] (isPrime)
- - n=9 -> [3, 3]
- - n=10 -> [2, 5]
- - n=27 -> [3, 3, 3]
- - n=1092 -> [2, 2, 3, 7, 13]
- - n=65536 -> [2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2]
- - n=10952347 -> [7, 23, 59, 1153]
- - n=100000039 -> [100000039] (isPrime)
-```
-
-Re-run with more arguments in file `.vscode/args`:
-
-```
-3 9 zehn 27 1092 65536 10952347 100000039
-sieben 999 349862356 5984503471 6427356727854 64273567346854 
-```
-
-Output is:
-
-```
-Hello Factorizer!
- - n=3 -> [3] (isPrime)
- - n=9 -> [3, 3]
- - n=10 -> [2, 5]
- - n=27 -> [3, 3, 3]
- - n=1092 -> [2, 2, 3, 7, 13]
- - n=65536 -> [2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2]
- - n=10952347 -> [7, 23, 59, 1153]
- - n=100000039 -> [100000039] (isPrime)
- - n=7 -> [7] (isPrime)
- - n=999 -> [3, 3, 3, 37]
- - n=349862356 -> [2, 2, 87465589]
- - n=5984503471 -> [5984503471] (isPrime)
- - n=6427356727854 -> [2, 3, 179, 5984503471]
- - n=64273567346854 -> [2, 197, 223, 8209, 89113]
-```
-
-Changes may be needed in interface method *factorize(n)* to process large
-input numbers at the end.
-
-
-&nbsp;
-
-Consider changes made during this step:
+*Step 5:* implement method `run(String[] args)` in *FactorizerImpl.java*
+such that it prints arguments as lines:
 
 ```sh
-git status
-```
-```
-On branch factorizer
-Changes not staged for commit:
-  (use "git add <file>..." to update what will be committed)
-  (use "git restore <file>..." to discard changes in working directory)
-        modified:   src/main/java/com/mycompany/app/Factorizer.java
-        modified:   src/main/java/com/mycompany/app/FactorizerImpl.java
+# run the program with the 'run' function sourced from '.vscode/code-runner.sh'
+run 100 101 102
 
-no changes added to commit (use "git add" and/or "git commit -a")
+# or run the program with maven
+mvn -q compile exec:java -Dexec.mainClass="com.mycompany.app.App" -Dexec.args="100 101 102"
 ```
 
-Compare changes made to the interface *Factorizer.java*:
+Expected output is:
+
+```
+Hello Factorizer!
+ - n=100 -> 100
+ - n=101 -> 101
+ - n=102 -> 102
+```
+
+*Step 6:* implement method *factorize()* in *FactorizerImpl.java* such that
+it outputs lines with prime factors. Append indicator `(isPrime)` if number
+`n` is a prime number:
 
 ```sh
-git diff src/main/java/com/mycompany/app/Factorizer.java
+# run the program
+run 100 101 102
 ```
-```diff
-diff --git a/src/main/java/com/mycompany/app/Factorizer.java b/src/main/java/com
-/mycompany/app/Factorizer.java
-index b7f86bc..26164f2 100644
---- a/src/main/java/com/mycompany/app/Factorizer.java
-+++ b/src/main/java/com/mycompany/app/Factorizer.java
-@@ -31,7 +31,7 @@ public interface Factorizer {
-      * @param n number to factorize
-      * @return factors
-      */
--    public List<Integer> factorize(Integer n);
-+    public List<Integer> factorize(Long n);
+
+```
+Hello Factorizer!
+ - n=100 -> [2, 2, 5, 5]
+ - n=101 -> [101] (isPrime)     <-- 101 is a prime number (only divisible by itself)
+ - n=102 -> [2, 3, 17]
+```
+
+*Step 7:* extend capabilities such that also number-names are understood
+(0..100):
+
+```sh
+# run the program
+run 100 101 102 zehn elf zwölf
+```
+
+```
+Hello Factorizer!
+ - n=100 -> [2, 2, 5, 5]
+ - n=101 -> [101] (isPrime)     <-- prime number
+ - n=102 -> [2, 3, 17]
+ - n=10 -> [2, 5]
+ - n=11 -> [11] (isPrime)       <-- prime number
+ - n=12 -> [2, 2, 3]
+```
+
+
+Test with number names:
+
+```sh
+# run the program
+run siebenundachtzig achtundachtzig neunundachtzig einundzwanzig
+```
+
+```
+Hello Factorizer!
+ - n=87 -> [3, 29]
+ - n=88 -> [2, 2, 2, 11]
+ - n=89 -> [89] (isPrime)       <-- prime number
+ - n=21 -> [3, 7]
+```
+
+
+Test with large numbers:
+
+```sh
+# run the program
+run 739345 100000039 9424852647 4156533456296634558
+```
+
+```
+Hello Factorizer!
+ - n=739345 -> [5, 67, 2207]
+ - n=100000039 -> [100000039] (isPrime)     <-- prime number
+ - n=9424852647 -> [3, 7, 448802507]
+ - n=4156533456296634558 -> [2, 3, 3, 335009863, 689288737]
 ```
 
 
 &nbsp;
 
-*Step 10:* If everything works, commit with message:
+*Step 8:* If everything works, commit with message:
 `"factorize(n) working with args"` to branch *"factorizer"*.
 
 ```sh
 git log --oneline                               # show commit log
 ```
 ```
-d9489a2 (HEAD -> factorizer) factorize(n) working with args
-443eff0 basic args processing working
-838d2f1 (main) add pom.xml, src                 <-- branch 'main' is here
-8fe8147 add .gitignore
-b57c767 (tag: root) root commit (empty)
+3d962db (HEAD -> factorizer) factorize(n) working with args
+b9bc7ae (tag: base, main) add pom.xml, src  <-- branch 'main' is here
+79ae1da add .gitignore
+d1732a2 root commit (empty)
 ```
 
-Show the files that comprise that commit:
+Show the files comprising the commit:
 
 ```sh
 git diff-tree --name-only -r HEAD
@@ -1110,15 +851,15 @@ src/main/java/com/mycompany/app/FactorizerImpl.java
 <!-- - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -->
 
 &nbsp;
-
-## 10. Unit Tests
+---
+## 8. Unit Tests
 
 Create JUnit tests for method: `factorize(n)` that test:
 
 1. regular cases: `n=1, n=2, n=3, n=4, n=27, n=65536, n=10952347, n=100000039 (prime number)`.
 
 1. valid corner cases: `n=0, n=2147483646 (MAX_INT-1), n=2147483647 (MAX_INT)` -- corner
-    cases test valid input boundaries.
+    cases for the Integer range -- and large corner cases: `n=4156533456296634558L`.
 
 1. (invalid) exception cases: `n=-1, n=-10, n=-2147483648` -- exception cases
     test that the `factorize(int n)` method throw an `IllegalArgumentException`
@@ -1206,7 +947,7 @@ public class FactorizerTests {
     @Order(200)
     void test200_factorize_other_regular_cases() {
         //
-        Stream.of(1, 2, 3, 4, 27, 65536, 10952347, 100000039)
+        Stream.<Long>of(1L, 2L, 3L, 4L, 27L, 65536L, 10952347L, 100000039L, 4156533456296634558L)
             .forEach(n -> {
                 ...
             });
@@ -1234,7 +975,7 @@ public class FactorizerTests {
 }
 ```
 
-Run tests in your IDE. Test `test100_factorize_case_n_is_0` should appear and pass (green)
+Run tests in your IDE first. Test `test100_factorize_case_n_is_0` should pass (green)
 for `n = 0L` returning an empty list of factors.
 
 Next, remove comments from the `//@Test` annotation for test `test101_factorize_case_n_is_1`
@@ -1257,17 +998,14 @@ void test112_factorize_case_n_is_12() {
 }
 ```
 
-JUnit's `assertIterableEquals(expected, actual);` compares the two lists in
-the given order, which however is `[3, 2, 2]`.
-
-Of course, the order of the *expected* list could be adjusted, but another
-factorizer algorithm could return any other order later. Hence, collection
-comparison's where any order is accepted (such as for prime factors) should
-not depend on the comparison order in tests.
+JUnit's `assertIterableEquals(expected, actual);` compares lists in an expected
+order such as: `[2, 2, 3]`. The actual order, however, might be `[3, 2, 2]`,
+which is also a valid solution. Collection comparison should hence be agnostic
+of the order of elements.
 
 *JUnit* offers a limited set of
 [*JUnit Assertions*](https://medium.com/javarevisited/junit-5-assertions-5d360545e3a)
-that does not include collection comparisons ignoring order.
+to compare collections ignoring order.
 
 [*"Hamcrest"*](https://hamcrest.org/JavaHamcrest) is a popular package with
 a comprehensive set of collection (and other) *"matchers"* that provide this
@@ -1469,8 +1207,8 @@ b57c767 (tag: root) root commit (empty)
 <!-- - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -->
 
 &nbsp;
-
-## 11. *Javadoc*
+---
+## 9. *Javadoc*
 
 *Javadoc* is *Java's* documentation method and toolset based on
 [*Java doc strings*](https://de.wikipedia.org/wiki/Javadoc)
@@ -1520,7 +1258,7 @@ chrome target/docs/index.html
 
 &nbsp;
 
-## 12. Refactor *GroupId* and *ArtifactId*
+## 10. Refactor *GroupId* and *ArtifactId*
 
 Remember what
 [*Refactoring*](https://refactoring.guru/refactoring)
@@ -1786,7 +1524,7 @@ c319e7c add pom.xml, src
 
 &nbsp;
 
-## 13. Release
+## 11. Release
 
 Create a *release*-branch off the *main*-branch (not branch *factorizer*):
 
@@ -2042,264 +1780,6 @@ Hello Factorizer!
 
 The final articact: `factorizer-RELEASE-1.0.0.jar` can now be distributed
 or pushed to an *artifact repository*:
-
-
-<!-- - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -->
-
-&nbsp;
-
-## 14. *Database* Access with *JDBC*
-
-The final part demonstates the basic use of database access in *Java* using the
-[*JDBC (Java Database Connectivity) interface*](https://en.wikipedia.org/wiki/Java_Database_Connectivity).
-
-Add a singleton component class *QueryRunner.java* to the project and add the
-invocation to *main()*:
-
-```java
-public static void main(String[] args) {
-    System.out.println("Hello Freerider!");
-
-    QueryRunner qr = QueryRunner.getInstance();
-    qr.runQuery();
-}
-```
-
-Add the *QueryRunner.java* class:
-
-```java
-package com.mycompany.app;
-
-import java.sql.Connection;
-import java.sql.DriverManager;
-import java.sql.PreparedStatement;
-import java.sql.ResultSet;
-import java.sql.SQLException;
-
-/**
- * Class to demonstrate a basic JDBC query.
- */
-public class QueryRunner {
-
-    private final String db_url = "jdbc:mysql://localhost:3306/FREERIDER_DB?useSSL=true&serverTimezone=UTC";
-    private final String db_user = "root";
-    private final String db_password = "";
-
-    private static QueryRunner instance = new QueryRunner();
-
-    private QueryRunner() { }
-
-    public static QueryRunner getInstance() { return instance; }
-
-
-    final String selectSql = "SELECT ID, MAKE, MODEL, CATEGORY FROM VEHICLE WHERE MAKE = ?";
-    // final String insertSql = "INSERT INTO customers (name, balance_eur) VALUES (?, ?)";
-
-
-    public QueryRunner runQuery() {
-        try (Connection conn = DriverManager.getConnection(db_url, db_user, db_password)) {
-
-            TableFormatter tf = new TableFormatter(6, "ID{R,int}", 10, "MAKE", 20, "MODEL").header();
-            // 
-            // 2. Query with PreparedStatement and ResultSet
-            try (PreparedStatement selectStmt = conn.prepareStatement(selectSql)) {
-                selectStmt.setString(1, "BMW");
-
-                try (ResultSet rs = selectStmt.executeQuery()) {
-                    while (rs.next()) {
-                        long id = rs.getLong("ID");
-                        String make = rs.getString("MAKE");
-                        String model = rs.getString("MODEL");
-                        // 
-                        tf.line(id, make, model);
-                    }
-                }
-            }
-            // 3. Print the result table
-            tf.hline().print(System.out, true);
-
-            // // 1. Insert / Update with PreparedStatement
-            // try (PreparedStatement insertStmt = conn.prepareStatement(insertSql)) {
-            //     insertStmt.setString(1, "Ada Lovelace");
-            //     insertStmt.setBigDecimal(2, new java.math.BigDecimal("12.50"));
-            //     int rowsInserted = insertStmt.executeUpdate();
-            //     System.out.println("Inserted rows: " + rowsInserted);
-            // }
-
-        } catch (SQLException e) {
-            System.err.println("Database error: " + e.getMessage());
-            e.printStackTrace();
-        }
-        return this;
-    }
-}
-```
-
-Add class *TableFormatter.java*:
-
-```java
-package com.mycompany.app;
-
-import java.util.List;
-import java.io.IOException;
-import java.io.OutputStream;
-import java.nio.charset.StandardCharsets;
-import java.util.ArrayList;
-
-/**
- * Simple table formatter.
- * Usage: {@code TableFormatter tf = new TableFormatter(6, "ID{R,int}", 10, "MAKE", 20, "MODEL").header();},
- * {@code tf.line(id, make, model);}, {@code tf.hline().print(System.out, true);}
- * <pre>
- * +------+----------+--------------------+
- * |   ID | MAKE     | MODEL              |
- * +------+----------+--------------------+
- * |    5 | BMW      | 320i               |
- * |    6 | BMW      | iX3                |
- * |    7 | BMW      | Z4                 |
- * +------+----------+--------------------+
- * </pre>
- */
-public class TableFormatter {
-
-    private record Col(int width, String type, String align, String label) { }
-
-    private final List<Col> columns = new ArrayList<>();
-    private final StringBuilder sb = new StringBuilder();
-    private final String fmt;
-
-    public TableFormatter(Object... descr) {
-        for(int i=2; i < descr.length + 1; i+=2) {
-            String type = "String";
-            String align = "L";
-            String label = (String)descr[i-1];
-            String[] spl = label.split("\\{");
-            if(spl.length > 1) {
-                label = spl[0].trim();
-                align = spl[1].trim().substring(0, 1);
-                type = spl[1].contains("int")? "int" : type;
-            }
-            columns.add(new Col((int)descr[i-2], type, align, label));
-        }
-        sb.append("|");
-        columns.forEach(c -> {
-            var t = c.type().equals("int")? "d" : "s";
-            if(c.align().equals("L")) {
-                sb.append(String.format(" %%-%d%s |", c.width()-2, t));
-            } else {
-                sb.append(String.format(" %%%d%s |", c.width()-2, t));
-            }
-        });
-        this.fmt = sb.append("%n").toString();
-        sb.setLength(0);
-    }
-
-    public TableFormatter line(Object... args) {
-        sb.append(String.format(fmt, args));
-        return this;
-    }
-
-    public TableFormatter hline() {
-        columns.forEach(c -> sb.append("+").append("-".repeat(c.width())));
-        sb.append("+\n");
-        return this;
-    }
-
-    public TableFormatter header() {
-        hline();
-        columns.forEach(c -> {
-            var label = c.label();
-            var fill = " ".repeat(Math.max(0, c.width() - label.length() - 1));
-            if(c.align.equals("L")) {
-                sb.append("| ").append(label).append(fill);
-            } else {
-                sb.append("|").append(fill).append(label).append(" ");
-            }
-        });
-        sb.append("|\n");
-        return hline();
-    }
-
-    public void print(OutputStream os, boolean... reset) {
-        try {
-            os.write(toString(reset).getBytes(StandardCharsets.UTF_8));
-            os.flush(); // do not close System.out in a try-with-resources block
-        } catch (IOException e) {
-            e.printStackTrace();
-        }
-    }
-
-    public String toString(boolean... reset) {
-        var str = sb.toString();
-        if(reset.length > 0 && reset[0]) {
-            sb.setLength(0);
-        }
-        return str;
-    }
-}
-```
-
-Compile the project (works):
-
-```sh
-compile
-```
-```
-compiling 3 source files...
-```
-
-Next, try to run the project. This causes an exception:
-
-```sh
-run
-```
-```
-Database error: No suitable driver found for jdbc:mysql://localhost:3306/FREERID
-ER_DB?useSSL=true&serverTimezone=UTC
-java.sql.SQLException: No suitable driver found for jdbc:mysql://localhost:3306/
-FREERIDER_DB?useSSL=true&serverTimezone=UTC
-        at java.sql/java.sql.DriverManager.getConnection(DriverManager.java:638)
-        at java.sql/java.sql.DriverManager.getConnection(DriverManager.java:199)
-        at com.mycompany.app.QueryRunner.runQuery(QueryRunner.java:30)
-        at com.mycompany.app.App.main(App.java:17)
-```
-
-Try to figure out what the problem is and fix the problem.
-
-```sh
-run
-```
-
-*QuerRunner* now executes the query and returns the result table:
-
-```sql
-SELECT ID, MAKE, MODEL, CATEGORY FROM VEHICLE WHERE MAKE = "BMW"
-```
-
-```
-Hello Freerider!
-+------+----------+--------------------+
-|   ID | MAKE     | MODEL              |
-+------+----------+--------------------+
-|    5 | BMW      | 320i               |
-|    6 | BMW      | iX3                |
-|    7 | BMW      | Z4                 |
-|    8 | BMW      | R 1250 GS          |
-|   44 | BMW      | i4                 |
-|   45 | BMW      | X1                 |
-|   46 | BMW      | F 900 R            |
-|   72 | BMW      | 320i               |
-|   73 | BMW      | iX3                |
-|   74 | BMW      | Z4                 |
-|   75 | BMW      | R 1250 GS          |
-|  109 | BMW      | i4                 |
-|  110 | BMW      | X1                 |
-|  111 | BMW      | F 900 R            |
-|  122 | BMW      | 320i               |
-|  137 | BMW      | R 1250 GS          |
-|  140 | BMW      | 320i               |
-+------+----------+--------------------+
-```
 
 
 <!-- - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -->
