@@ -8,19 +8,45 @@
 This section demonstates the use of database access in *Java* using the
 [*JDBC (Java Database Connectivity) interface*](https://en.wikipedia.org/wiki/Java_Database_Connectivity).
 
-Create a package `de.jdbc` and add a singleton component class *QueryRunner.java* to the project and add the
-invocation to *main()*:
+Steps:
 
-```java
-public static void main(String[] args) {
-    System.out.println("Hello Freerider!");
+1. [*QueryRunner.java* for Running *JDBC Queries*](#1-queryrunnerjava-for-running-jdbc-queries)
 
-    QueryRunner qr = QueryRunner.getInstance();
-    qr.runQuery();
-}
-```
+1. [*Join* - Query with *JDBC*](#2-join---query-with-jdbc)
 
-Add the *QueryRunner.java* class:
+1. [The *DAO* / *DTO* Pattern](#3-the-dao--dto-pattern)
+
+
+<!-- - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -->
+
+&nbsp;
+---
+## 1. *QueryRunner.java* for Running *JDBC Queries*
+
+Use the project of the previous task D:
+
+1. Create a new branch `jdbc` and
+
+1. a new package `de.jdbc` on that branch.
+
+1. Add the component class *QueryRunner.java* to the package (see below),
+
+1. add component class *TableFormatter.java* (see below):
+
+1. add the invocation to the *main()* function in *App.java*:
+    ```java
+    public static void main(String[] args) {
+        System.out.println("Hello Freerider!");
+
+        QueryRunner qr = QueryRunner.getInstance();
+        qr.runQuery();
+    }
+    ```
+
+
+&nbsp;
+
+Component class *QueryRunner.java*:
 
 ```java
 package de.jdbc;
@@ -90,7 +116,7 @@ public class QueryRunner {
 }
 ```
 
-Add class *TableFormatter.java*:
+Component class *TableFormatter.java*:
 
 ```java
 package de.jdbc;
@@ -194,7 +220,10 @@ public class TableFormatter {
 }
 ```
 
-Compile the project (works):
+
+&nbsp;
+
+Compile the project:
 
 ```sh
 compile
@@ -255,3 +284,128 @@ Hello Freerider!
 |  140 | BMW      | 320i               |
 +------+----------+--------------------+
 ```
+
+Commit the code with message: `add QueryRunner.java, TableFormatter.java`
+
+
+<!-- - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -->
+
+&nbsp;
+---
+## 2. *Join* - Query with *JDBC*
+
+Implement another query in method: *runQuery_2()* that outputs the table from
+the [*prior task C2(b)*](https://github.com/sgra64/db-freerider/blob/db-build/README-C2b.md)
+of reservations of more than 5 days duration:
+
+```
++-----------------+----------+----------------+----------------+----------------+------+
+| NAME            | FAHRZEUG | MODELL         | AUSLEIHE AM    | RUECKGABE AM   | TAGE |
++-----------------+----------+----------------+----------------+----------------+------+
+| Jule Ziegler    | Ford     | Focus          | 21.12.26 14:25 | 02.01.27 18:10 |   12 |
+| Marlon Engel    | Ford     | Mustang        | 22.12.26 08:30 | 02.01.27 10:40 |   11 |
+| Carolin Frank   | Skoda    | Enyaq          | 27.12.26 13:15 | 04.01.27 16:30 |    8 |
+| Sina Roth       | Opel     | Zafira Life    | 29.12.26 11:50 | 05.01.27 14:45 |    7 |
+| Levi Scholz     | Kia      | Sportage       | 20.12.26 09:10 | 26.12.26 12:00 |    6 |
+| Lotta Baumann   | Ford     | Transit Custom | 23.12.26 12:05 | 29.12.26 15:20 |    6 |
+| Moritz Bergmann | Opel     | Astra          | 28.12.26 08:20 | 03.01.27 11:00 |    6 |
+| Ferdinand Beck  | Mazda    | MX-5           | 30.12.26 14:10 | 05.01.27 17:20 |    6 |
++-----------------+----------+----------------+----------------+----------------+------+
+```
+
+
+<!-- - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -->
+
+&nbsp;
+---
+## 3. The *DAO* / *DTO* Pattern
+
+Understand the
+[*Data Access Object (DAO) Pattern*](https://www.geeksforgeeks.org/system-design/data-access-object-pattern/).
+
+A *Data Access Object (DAO)* class encapsulates *queries* used with a database.
+
+A *Data Transfer Object (DTO)* class maps the lines of the *ResultSet* into objects.
+A class can be defined for the example above that maps the attributes of the *ResultSet*
+columns:
+
+- column: *NAME*  `-->` attribute *name* of *Java-type* `String`,
+
+- column: *FAHRZEUG* `-->` attribute *vehicle* of *Java-type* `String`,
+
+- column: *MODELL* `-->` attribute *model* of *Java-type* `String`,
+
+- column: *AUSLEIHE_AM* `-->` attribute *start* of *Java-type* `LocalDateTime `,
+
+- column: *RUECKGABE_AM* `-->` attribute *end* of *Java-type* `LocalDateTime ` and
+
+- column: *TAGE* `-->` attribute ** of *Java-type* `int`.
+
+The class to be defined for capturing rows of the *ResultSet* is also called a
+class of a
+[*Data Access Object (DAO)*](https://www.geeksforgeeks.org/system-design/data-access-object-pattern/).
+
+Steps:
+
+1. Create a *DTO* class for the table from section 2.
+
+1. Create a *DAO* class with a method for the query.
+
+1. Integrate code such that it produces the table using the *DAO* pattern
+    (you may use AI, e.g. with *"give me an example of the DAO / DTO pattern for*
+    *accessing a customer table over plain JDBC."*).
+
+Run the code:
+
+```
++-----------------+----------+----------------+----------------+----------------+------+
+| NAME            | FAHRZEUG | MODELL         | AUSLEIHE AM    | RUECKGABE AM   | TAGE |
++-----------------+----------+----------------+----------------+----------------+------+
+| Jule Ziegler    | Ford     | Focus          | 21.12.26 14:25 | 02.01.27 18:10 |   12 |
+| Marlon Engel    | Ford     | Mustang        | 22.12.26 08:30 | 02.01.27 10:40 |   11 |
+| Carolin Frank   | Skoda    | Enyaq          | 27.12.26 13:15 | 04.01.27 16:30 |    8 |
+| Sina Roth       | Opel     | Zafira Life    | 29.12.26 11:50 | 05.01.27 14:45 |    7 |
+| Levi Scholz     | Kia      | Sportage       | 20.12.26 09:10 | 26.12.26 12:00 |    6 |
+| Lotta Baumann   | Ford     | Transit Custom | 23.12.26 12:05 | 29.12.26 15:20 |    6 |
+| Moritz Bergmann | Opel     | Astra          | 28.12.26 08:20 | 03.01.27 11:00 |    6 |
+| Ferdinand Beck  | Mazda    | MX-5           | 30.12.26 14:10 | 05.01.27 17:20 |    6 |
++-----------------+----------+----------------+----------------+----------------+------+
+```
+
+Build another query using the same *DAO* class:
+
+
+```sql
+select
+    c.NAME,
+    v.MAKE AS "FAHRZEUG",
+    v.MODEL AS "MODELL",
+    DATE_FORMAT(r.BEGIN, '%d.%m.%y %H:%i') AS "AUSLEIHE AM"
+from CUSTOMER c, VEHICLE v, RESERVATION r
+where
+    r.ID = c.ID AND
+    r.ID = v.ID
+    LIMIT 10;
+```
+
+producing table:
+
+```
++------------------+---------------+-----------+----------------+
+| NAME             | FAHRZEUG      | MODELL    | AUSLEIHE AM    |
++------------------+---------------+-----------+----------------+
+| Lukas Weber      | Volkswagen    | Golf      | 01.11.26 08:00 |
+| Hannah Becker    | Volkswagen    | ID.3      | 01.11.26 09:30 |
+| Jonas Hoffmann   | Volkswagen    | Tiguan    | 02.11.26 10:00 |
+| Mia Schäfer      | Volkswagen    | Multivan  | 02.11.26 14:00 |
+| Leon Koch        | BMW           | 320i      | 03.11.26 07:30 |
+| Emma Bauer       | BMW           | iX3       | 03.11.26 11:00 |
+| Finn Richter     | BMW           | Z4        | 04.11.26 08:45 |
+| Sofia Klein      | BMW           | R 1250 GS | 04.11.26 12:15 |
+| Noah Wolf        | Mercedes-Benz | C 200     | 05.11.26 09:00 |
+| Emilia Schröder  | Mercedes-Benz | EQA       | 05.11.26 15:00 |
++------------------+---------------+-----------+----------------+
+```
+
+Commit the code with message: `migration to DAO pattern`.
+
